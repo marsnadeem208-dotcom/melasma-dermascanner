@@ -19,7 +19,7 @@ st.warning("**Disclaimer:** Research and educational prototype only — not a me
 @st.cache_resource
 def load_model():
     device = torch.device("cpu")
-    checkpoint = torch.load("melasma_model.pth-3", map_location=device, weights_only=False)
+    checkpoint = torch.load("melasma_model-3.pth", map_location=device, weights_only=False)
     class_names = checkpoint["classes"]
     model = timm.create_model("efficientnet_b0", pretrained=False, num_classes=len(class_names))
     model.load_state_dict(checkpoint["model_state"])
